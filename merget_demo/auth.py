@@ -1,8 +1,15 @@
-"""Token validation against a fixed set of synthetic demo values."""
+"""Token validation against the synthetic demo values carried by a context."""
 
-DEMO_TOKENS = frozenset({"demo-token"})
+from typing import NamedTuple
 
 
-def validate(token):
-    """Return True when the token is a known demo value."""
-    return token in DEMO_TOKENS
+class Context(NamedTuple):
+    allowed_tokens: frozenset
+
+
+DEFAULT_CONTEXT = Context(allowed_tokens=frozenset({"demo-token"}))
+
+
+def validate(ctx, token):
+    """Return True when the context allows the token."""
+    return token in ctx.allowed_tokens
